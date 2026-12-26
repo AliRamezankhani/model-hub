@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="head-row">
+  <h1>Models <span class="count">{{ models|length }}</span></h1>
+  <input id="search" type="search" placeholder="Search by name, description or tag…" autocomplete="off">
+</section>
+
+{% if models %}
+<div class="grid" id="cards">
+  {% for m in models %}
+  <a class="card" href="/models/{{ m.id }}"
+     data-text="{{ (m.name ~ ' ' ~ m.description ~ ' ' ~ m.tags|join(' ') ~ ' ' ~ m.task ~ ' ' ~ m.framework)|lower }}">
+    <div class="card-top">
+      <h3>{{ m.name }}</h3>
+      <span class="badge">{{ m.framework }}</span>
+    </div>
+    <p class="muted">{{ m.description or "—" }}</p>
+    <div class="meta">
+      <span class="pill">{{ m.task }}</span>
+      {% for k, v in m.metrics.items() %}<span class="pill metric">{{ k }}: {{ v }}</span>{% endfor %}
+    </div>
+    <div class="tags">{% for t in m.tags %}<span class="tag">#{{ t }}</span>{% endfor %}</div>
+  </a>
+  {% endfor %}
+</div>
+<p id="empty" class="muted" hidden>No models found.</p>
+{% else %}
+<div class="empty-state">
+  <p>No models registered yet.</p>
+  <p class="muted">Create a folder in <code>models/</code> with a <code>manifest.yaml</code>, then click “Reload”.</p>
+</div>
+{% endif %}
+
+<section class="head-row" style="margin-top:2.5rem">
+  <h2>Datasets <span class="count">{{ datasets|length }}</span></h2>
+  <button id="reload" class="btn ghost">Reload</button>
+</section>
+<div class="grid">
+  {% for d in datasets %}
+  <a class="card" href="/datasets/{{ d.id }}">
+    <h3>{{ d.name }}</h3>
+    <p class="muted">{{ d.description or "—" }}</p>
+    <div class="tags">{% for t in d.tags %}<span class="tag">#{{ t }}</span>{% endfor %}</div>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Client-side filtering of model cards
+  const s = document.getElementById("search");
+  s?.addEventListener("input", () => {
+    const q = s.value.trim().toLowerCase();
+    let shown = 0;
+    document.querySelectorAll("#cards .card").forEach(c => {
+      const ok = !q || c.dataset.text.includes(q);
+      c.hidden = !ok; if (ok) shown++;
+    });
+    document.getElementById("empty").hidden = shown > 0;
+  });
+
+  // Re-scan models/ and datasets/ without restarting the server
+  document.getElementById("reload")?.addEventListener("click", async (e) => {
+    e.target.disabled = true;
+    await fetch("/api/reload", {method: "POST"});
+    location.reload();
+  });
+</script>
+{% endblock %}

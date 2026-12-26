@@ -1,0 +1,88 @@
+name: Netflix Churn Predictor
+description: Predicts whether a Netflix customer is likely to cancel their subscription
+framework: sklearn
+task: classification
+artifact: model.joblib
+dataset: netflix_customers
+version: '1'
+input_schema:
+  type: tabular
+  fields:
+  - name: gender
+    type: str
+    label: Gender
+    choices:
+    - Female
+    - Male
+    default: Male
+  - name: age
+    type: int
+    label: Age
+    min: 0
+    default: 37
+  - name: no_of_days_subscribed
+    type: int
+    label: Days subscribed
+    min: 0
+    default: 99
+  - name: multi_screen
+    type: str
+    label: Multi-screen plan
+    choices:
+    - 'no'
+    - 'yes'
+    default: 'no'
+  - name: mail_subscribed
+    type: str
+    label: Subscribed to emails
+    choices:
+    - 'no'
+    - 'yes'
+    default: 'no'
+  - name: weekly_mins_watched
+    type: float
+    label: Weekly minutes watched
+    min: 0
+    default: 269.55
+  - name: minimum_daily_mins
+    type: float
+    label: Minimum daily minutes
+    min: 0
+    default: 10.2
+  - name: maximum_daily_mins
+    type: float
+    label: Maximum daily minutes
+    min: 0
+    default: 30.55
+  - name: weekly_max_night_mins
+    type: int
+    label: Weekly max night minutes
+    min: 0
+    default: 101
+  - name: videos_watched
+    type: int
+    label: Videos watched
+    min: 0
+    default: 4
+  - name: maximum_days_inactive
+    type: int
+    label: Maximum days inactive
+    min: 0
+    default: 3
+  - name: customer_support_calls
+    type: int
+    label: Customer support calls
+    min: 0
+    default: 1
+output_labels:
+- Stays
+- Churns
+metrics:
+  accuracy: 0.9186
+  precision: 0.6724
+  recall: 0.75
+  f1: 0.7091
+  roc_auc: 0.9076
+tags:
+- tabular
+- churn

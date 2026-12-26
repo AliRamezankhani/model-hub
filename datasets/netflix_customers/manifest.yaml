@@ -1,0 +1,9 @@
+name: Netflix Customers
+description: Netflix customer records with usage and support features, labeled with
+  whether the customer churned
+file: data.csv
+target: churn
+tags:
+- tabular
+- classification
+- churn

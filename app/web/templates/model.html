@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ m.name }} · Model Hub{% endblock %}
+{% block content %}
+<a class="back" href="/">← Back</a>
+<section class="head-row">
+  <h1>{{ m.name }}</h1>
+  <span class="badge">{{ m.framework }}</span>
+</section>
+<p class="muted">{{ m.description }}</p>
+<div class="meta">
+  <span class="pill">{{ m.task }}</span>
+  <span class="pill">v{{ m.version }}</span>
+  {% for k, v in m.metrics.items() %}<span class="pill metric">{{ k }}: {{ v }}</span>{% endfor %}
+</div>
+
+<div class="two-col">
+  <section class="panel">
+    <h2>Try the model</h2>
+    <form id="predict-form"></form>
+    <div id="result" class="result" hidden></div>
+  </section>
+
+  <section class="panel">
+    <h2>Related dataset</h2>
+    {% if dataset %}
+      <p><a href="/datasets/{{ dataset.id }}"><strong>{{ dataset.name }}</strong></a>
+         <span class="muted"> — {{ dataset.description }}</span></p>
+      <div id="ds-preview" data-id="{{ dataset.id }}" class="table-wrap"><span class="muted">Loading…</span></div>
+      <a class="btn ghost" href="/api/datasets/{{ dataset.id }}/download">Download CSV</a>
+    {% else %}
+      <p class="muted">No dataset linked to this model.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const MODEL_ID = {{ m.id|tojson }};
+  const SCHEMA = {{ schema|tojson }};
+  initPredictForm(MODEL_ID, SCHEMA);
+  const ds = document.getElementById("ds-preview");
+  if (ds) loadPreview(ds.dataset.id, ds, 10);
+</script>
+{% endblock %}

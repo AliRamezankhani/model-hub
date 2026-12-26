@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ d.name }} · Model Hub{% endblock %}
+{% block content %}
+<a class="back" href="/">← Back</a>
+<section class="head-row">
+  <h1>{{ d.name }}</h1>
+  <a class="btn" href="/api/datasets/{{ d.id }}/download">Download CSV</a>
+</section>
+<p class="muted">{{ d.description }}</p>
+{% if d.target %}<div class="meta"><span class="pill">Target column: {{ d.target }}</span></div>{% endif %}
+<div id="ds-preview" class="table-wrap"><span class="muted">Loading…</span></div>
+{% endblock %}
+
+{% block scripts %}
+<script>loadPreview({{ d.id|tojson }}, document.getElementById("ds-preview"), 100);</script>
+{% endblock %}
