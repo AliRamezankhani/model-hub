@@ -1,0 +1,8 @@
+name: UCI Credit Card Default
+description: 30,000 credit card clients in Taiwan (April to September 2005) with payment history, bill and payment amounts, and whether they defaulted the next month (UCI Machine Learning Repository)
+file: data.csv
+target: default.payment.next.month
+tags:
+- tabular
+- classification
+- finance
