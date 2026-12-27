@@ -1,0 +1,169 @@
+name: UCI Credit Card Default
+description: HistGradientBoosting classifier that estimates whether a credit card
+  client will miss the next payment, from the client's profile and six months of payment
+  history. Educational project, not for real credit decisions.
+framework: sklearn
+task: classification
+artifact: model.joblib
+dataset: uci_credit_card
+version: '1'
+input_schema:
+  type: tabular
+  fields:
+  - name: LIMIT_BAL
+    type: float
+    label: Credit limit (NT$)
+    min: 10000.0
+    max: 1000000.0
+    default: 140000.0
+  - name: SEX
+    type: str
+    label: Sex
+    choices:
+    - male
+    - female
+    default: female
+  - name: EDUCATION
+    type: str
+    label: Education
+    choices:
+    - graduate school
+    - university
+    - high school
+    - other
+    default: university
+  - name: MARRIAGE
+    type: str
+    label: Marital status
+    choices:
+    - married
+    - single
+    - other
+    default: single
+  - name: AGE
+    type: int
+    label: Age (years)
+    min: 21.0
+    max: 75.0
+    default: 34
+  - name: PAY_0
+    type: int
+    label: Repayment status, Sep (-2 no use, -1 paid, 0 revolving, 1+ months late)
+    min: -2.0
+    max: 8.0
+    default: 0
+  - name: PAY_2
+    type: int
+    label: Repayment status, Aug
+    min: -2.0
+    max: 8.0
+    default: 0
+  - name: PAY_3
+    type: int
+    label: Repayment status, Jul
+    min: -2.0
+    max: 8.0
+    default: 0
+  - name: PAY_4
+    type: int
+    label: Repayment status, Jun
+    min: -2.0
+    max: 8.0
+    default: 0
+  - name: PAY_5
+    type: int
+    label: Repayment status, May
+    min: -2.0
+    max: 8.0
+    default: 0
+  - name: PAY_6
+    type: int
+    label: Repayment status, Apr
+    min: -2.0
+    max: 8.0
+    default: 0
+  - name: BILL_AMT1
+    type: float
+    label: Bill statement, Sep (NT$)
+    min: -165580.0
+    max: 964511.0
+    default: 22330.0
+  - name: BILL_AMT2
+    type: float
+    label: Bill statement, Aug (NT$)
+    min: -69777.0
+    max: 983931.0
+    default: 21107.0
+  - name: BILL_AMT3
+    type: float
+    label: Bill statement, Jul (NT$)
+    min: -61506.0
+    max: 855086.0
+    default: 20031.0
+  - name: BILL_AMT4
+    type: float
+    label: Bill statement, Jun (NT$)
+    min: -81334.0
+    max: 891586.0
+    default: 19004.5
+  - name: BILL_AMT5
+    type: float
+    label: Bill statement, May (NT$)
+    min: -81334.0
+    max: 927171.0
+    default: 18102.5
+  - name: BILL_AMT6
+    type: float
+    label: Bill statement, Apr (NT$)
+    min: -339603.0
+    max: 961664.0
+    default: 16993.0
+  - name: PAY_AMT1
+    type: float
+    label: Payment made, Sep (NT$)
+    min: 0.0
+    max: 873552.0
+    default: 2100.5
+  - name: PAY_AMT2
+    type: float
+    label: Payment made, Aug (NT$)
+    min: 0.0
+    max: 1215471.0
+    default: 2014.0
+  - name: PAY_AMT3
+    type: float
+    label: Payment made, Jul (NT$)
+    min: 0.0
+    max: 896040.0
+    default: 1805.5
+  - name: PAY_AMT4
+    type: float
+    label: Payment made, Jun (NT$)
+    min: 0.0
+    max: 621000.0
+    default: 1500.0
+  - name: PAY_AMT5
+    type: float
+    label: Payment made, May (NT$)
+    min: 0.0
+    max: 426529.0
+    default: 1500.0
+  - name: PAY_AMT6
+    type: float
+    label: Payment made, Apr (NT$)
+    min: 0.0
+    max: 528666.0
+    default: 1500.0
+output_labels:
+- No default
+- Default
+metrics:
+  roc_auc: 0.7786
+  f1: 0.475
+  recall: 0.373
+  precision: 0.6539
+  accuracy: 0.8177
+tags:
+- tabular
+- classification
+- finance
